@@ -30,12 +30,13 @@ export const portfolioData = {
     resume: "https://raw.githubusercontent.com/pdd27673/pdd27673/main/2026_PDD_Resume.pdf",
   },
   proof: [
-    { value: "15% → <0.5%", label: "notification failures under heavy load, after my redesign" },
+    { value: "15k+", label: "engineers with access to the AI tools my team deploys" },
     { value: "16k+", label: "monthly users on the developer portal I help build" },
     { value: "64%", label: "cut in delivery time with GitLab CI/CD" },
   ],
   flagship: {
     title: "Unkillable",
+    tagline: "A crash-proof workflow engine in Go",
     summary: "Five servers share each job. Kill them, cut the network, lose a reply, and try to make them pay twice. Switch off a safeguard and they will, and the page shows you why. The real Go code runs in your browser.",
     // From docs/sweep.json in the unkillable repo.
     stats: [
@@ -50,7 +51,6 @@ export const portfolioData = {
     walkthrough: "https://github.com/pdd27673/unkillable/blob/main/docs/WALKTHROUGH.md",
     image: "/projects/unkillable.webp",
     imageAlt: "The Unkillable demo: five numbered servers on a blue tennis court, just after server 1 died while asking the club for a court",
-    tint: "#cbd86f",
   },
   courtBot: {
     heading: "The bot behind it",

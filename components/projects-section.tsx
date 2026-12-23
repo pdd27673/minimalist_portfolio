@@ -5,8 +5,10 @@ import { Reveal } from '@/components/reveal'
 import { portfolioData, type Project } from '@/lib/data'
 import { cn } from '@/lib/utils'
 
-type ProjectWindowProps = Pick<Project, 'url' | 'image' | 'imageAlt' | 'tint'> & {
-  /** The flagship's panel: wider, with more of the app in view, and loaded first. */
+type ProjectWindowProps = Pick<Project, 'url' | 'image' | 'imageAlt'> & {
+  /** Leave out for a neutral panel in the site's own colours. */
+  tint?: string
+  /** The flagship's panel: larger, with more of the app in view, and loaded first. */
   large?: boolean
 }
 
@@ -18,15 +20,15 @@ export function ProjectWindow({ url, image, imageAlt, tint, large = false }: Pro
   return (
     <div
       className={cn(
-        'relative aspect-[4/3] overflow-hidden rounded-3xl outline-offset-4 outline-accent group-has-[:is(h2,h3)_a:focus-visible]:outline-2',
-        large && 'aspect-[5/6] sm:aspect-[3/2]',
+        'relative aspect-[4/3] overflow-hidden rounded-3xl bg-border outline-offset-4 outline-accent group-has-[h3_a:focus-visible]:outline-2',
+        large && 'aspect-[5/6] sm:aspect-[7/5]',
       )}
       style={{ backgroundColor: tint }}
     >
       <div
         className={cn(
-          'absolute left-[11%] top-[12%] w-[128%] overflow-hidden rounded-tl-xl bg-card shadow-xl shadow-black/25 ring-1 ring-black/10 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-has-[:is(h2,h3)_a:focus-visible]:-translate-y-1.5 motion-reduce:transition-none',
-          large && 'left-[7%] top-[7%] w-[165%] sm:left-[6%] sm:top-[9%] sm:w-full',
+          'absolute left-[11%] top-[12%] w-[128%] overflow-hidden rounded-tl-xl bg-card shadow-xl shadow-black/25 ring-1 ring-black/10 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-has-[h3_a:focus-visible]:-translate-y-1.5 motion-reduce:transition-none',
+          large && 'left-[7%] top-[7%] w-[140%] shadow-2xl dark:shadow-black/60 dark:ring-white/15 sm:left-[6%] sm:top-[8%] sm:w-[97%]',
         )}
       >
         <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-border px-3">
@@ -43,7 +45,7 @@ export function ProjectWindow({ url, image, imageAlt, tint, large = false }: Pro
             alt={imageAlt}
             fill
             preload={large}
-            sizes={large ? '(min-width: 1024px) 912px, (min-width: 640px) 94vw, 152vw' : '(min-width: 768px) 446px, (min-width: 640px) 60vw, 122vw'}
+            sizes={large ? '(min-width: 768px) 699px, (min-width: 640px) 90vw, 129vw' : '(min-width: 768px) 446px, (min-width: 640px) 60vw, 122vw'}
           />
         </div>
       </div>

@@ -27,11 +27,11 @@ const SHOTS = {
       await scrollTo(page, page.getByText('Availability', { exact: true }), 78)
     },
   },
-  // The flagship panel is larger and shows nearly the full width on a desktop.
+  // The flagship panel is larger and shows nearly the whole image on a desktop.
   // A few seconds after loading, the demo kills its own leader: that is the shot.
   unkillable: {
     url: 'https://unkillable-tau.vercel.app/',
-    width: 1200,
+    width: 1100,
     ready: (page) => page.getByText('Server 1 is asking you to approve the booking.').first(),
     prepare: (page) => page.getByText('Server 1 died while asking the club for the court.').first().waitFor(),
   },
