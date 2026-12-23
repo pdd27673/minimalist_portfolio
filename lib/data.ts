@@ -35,6 +35,26 @@ export const portfolioData = {
     { value: "64%", label: "cut in delivery time with GitLab CI/CD" },
   ],
   flagship: {
+    title: "Unkillable",
+    summary: "My tennis bot could crash halfway through paying, so I built an engine that always finishes the job correctly. Five servers share each job. Kill them, cut the network, lose a reply, and try to make them pay twice. The real Go code runs in your browser.",
+    // From docs/sweep.json in the unkillable repo.
+    stats: [
+      { value: "1,000,000", label: "simulated runs" },
+      { value: "11,085,319", label: "faults injected" },
+      { value: "0", label: "jobs lost or done twice" },
+    ],
+    statsNote: "Simulation results from the last recorded test sweep, not production use.",
+    technologies: ["Go", "Raft", "WebAssembly"],
+    url: "https://unkillable-tau.vercel.app",
+    github: "https://github.com/pdd27673/unkillable",
+    walkthrough: "https://github.com/pdd27673/unkillable/blob/main/docs/WALKTHROUGH.md",
+    image: "/projects/unkillable.webp",
+    imageAlt: "The Unkillable demo: five numbered servers on a blue tennis court, just after server 1 died while asking the club for a court",
+    tint: "#cbd86f",
+  },
+  courtBot: {
+    heading: "The bot behind it",
+    origin: "Unkillable began with a question from this bot: the reply never came, so did it happen? The bot has its own code and does not run on the engine.",
     title: "The midnight court race",
     summary: "London's best tennis courts are released at midnight and gone within seconds. I built a bot that books them while I sleep. The hard part is knowing whether you really hold a court when the booking site is failing under load.",
     stats: [
@@ -97,12 +117,12 @@ export const portfolioData = {
       tint: "#a9c7b2",
     },
     {
-      title: "WikiRoute",
-      description: "A Wikipedia race: get from one article to another using only links, alone or with friends, then see the shortest route found.",
+      title: "WikiRoute Arena",
+      description: "Race AI models across Wikipedia using only links, then see the shortest route you all missed.",
       technologies: ["React", "TypeScript", "Node.js", "SQLite"],
-      url: "https://wikiroute-production.up.railway.app/",
-      image: "/projects/wikiroute.webp",
-      imageAlt: "New game screen with Coffee as the starting article and Mars as the destination",
+      url: "https://wikiroute-production.up.railway.app/?arena",
+      image: "/projects/wikiroute-arena.webp",
+      imageAlt: "Finish of a recorded race from Ketchup to Black hole: each AI model's route is a coloured line, and a dotted line marks a shortest route",
       tint: "#a8bcc6",
     },
     {

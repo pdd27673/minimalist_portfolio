@@ -27,10 +27,26 @@ const SHOTS = {
       await scrollTo(page, page.getByText('Availability', { exact: true }), 78)
     },
   },
-  wikiroute: {
-    url: 'https://wikiroute-production.up.railway.app/',
+  // The flagship panel is larger and shows nearly the full width on a desktop.
+  // A few seconds after loading, the demo kills its own leader: that is the shot.
+  unkillable: {
+    url: 'https://unkillable-tau.vercel.app/',
+    width: 1200,
+    ready: (page) => page.getByText('Server 1 is asking you to approve the booking.').first(),
+    prepare: (page) => page.getByText('Server 1 died while asking the club for the court.').first().waitFor(),
+  },
+  // The finish of a recorded race. Watching one sends nothing but GET requests.
+  'wikiroute-arena': {
+    url: 'https://wikiroute-production.up.railway.app/?arena',
     width: 880,
-    ready: (page) => page.getByRole('button', { name: 'Start game' }),
+    ready: (page) => page.getByRole('button', { name: /Ketchup.*Black hole.*Watch/s }),
+    async prepare(page) {
+      await page.getByRole('button', { name: /Ketchup.*Black hole.*Watch/s }).click()
+      await page.getByRole('button', { name: 'Skip to the finish' }).click()
+      await page.getByText('Proven shortest').first().waitFor()
+      await page.waitForTimeout(4000)
+      await scrollTo(page, page.getByText('Proven shortest'), 50)
+    },
   },
   systemap: {
     url: 'https://0xfauzi.github.io/systemap/map/',

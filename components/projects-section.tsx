@@ -3,15 +3,32 @@ import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
 import { portfolioData, type Project } from '@/lib/data'
+import { cn } from '@/lib/utils'
 
-/** The app in a browser window, set in from the top left and cropped by the panel. */
-function ProjectWindow({ url, image, imageAlt, tint }: Project) {
+type ProjectWindowProps = Pick<Project, 'url' | 'image' | 'imageAlt' | 'tint'> & {
+  /** The flagship's panel: wider, with more of the app in view, and loaded first. */
+  large?: boolean
+}
+
+/**
+ * The app in a browser window, set in from the top left and cropped by the panel.
+ * Put it in a `group` with a heading whose link covers the panel.
+ */
+export function ProjectWindow({ url, image, imageAlt, tint, large = false }: ProjectWindowProps) {
   return (
     <div
-      className="relative aspect-[4/3] overflow-hidden rounded-3xl outline-offset-4 outline-accent group-has-[h3_a:focus-visible]:outline-2"
+      className={cn(
+        'relative aspect-[4/3] overflow-hidden rounded-3xl outline-offset-4 outline-accent group-has-[:is(h2,h3)_a:focus-visible]:outline-2',
+        large && 'aspect-[5/6] sm:aspect-[3/2]',
+      )}
       style={{ backgroundColor: tint }}
     >
-      <div className="absolute left-[11%] top-[12%] w-[128%] overflow-hidden rounded-tl-xl bg-card shadow-xl shadow-black/25 ring-1 ring-black/10 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-has-[h3_a:focus-visible]:-translate-y-1.5 motion-reduce:transition-none">
+      <div
+        className={cn(
+          'absolute left-[11%] top-[12%] w-[128%] overflow-hidden rounded-tl-xl bg-card shadow-xl shadow-black/25 ring-1 ring-black/10 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-has-[:is(h2,h3)_a:focus-visible]:-translate-y-1.5 motion-reduce:transition-none',
+          large && 'left-[7%] top-[7%] w-[165%] sm:left-[6%] sm:top-[9%] sm:w-full',
+        )}
+      >
         <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-border px-3">
           <span className="size-2 rounded-full bg-[#ff5f57]" />
           <span className="size-2 rounded-full bg-[#febc2e]" />
@@ -25,7 +42,8 @@ function ProjectWindow({ url, image, imageAlt, tint }: Project) {
             src={image}
             alt={imageAlt}
             fill
-            sizes="(min-width: 768px) 446px, (min-width: 640px) 60vw, 122vw"
+            preload={large}
+            sizes={large ? '(min-width: 1024px) 912px, (min-width: 640px) 94vw, 152vw' : '(min-width: 768px) 446px, (min-width: 640px) 60vw, 122vw'}
           />
         </div>
       </div>

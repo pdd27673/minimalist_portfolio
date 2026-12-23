@@ -1,44 +1,61 @@
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { RaceDecision } from '@/components/race-decision'
+import { ArrowUpRight } from 'lucide-react'
+import { ProjectWindow } from '@/components/projects-section'
 import { Reveal } from '@/components/reveal'
 import { portfolioData } from '@/lib/data'
 
 export function FlagshipSection() {
   const { flagship } = portfolioData
   return (
-    <Reveal as="section" id="flagship" className="scroll-mt-8 py-8">
-      <div className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-8">
-        <div className="space-y-3">
-          <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">{flagship.title}</h2>
-          <p className="max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground">{flagship.summary}</p>
-        </div>
-
-        <RaceDecision />
-
-        <div className="space-y-3">
-          <dl className="grid grid-cols-3 gap-4">
-            {flagship.stats.map(({ value, label }) => (
-              <div key={label} className="flex flex-col-reverse justify-end gap-1">
-                <dt className="text-xs leading-snug text-muted-foreground sm:text-sm">{label}</dt>
-                <dd className="text-xl font-medium tabular-nums sm:text-2xl">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-xs text-muted-foreground">{flagship.statsPeriod}</p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-5">
-          <Link
-            href={flagship.href}
-            className="inline-flex items-center gap-1.5 py-1 text-[15px] font-medium text-accent hover:underline"
+    <Reveal as="section" id="flagship" className="scroll-mt-8 pb-10 pt-8">
+      {/* The title link stretches over the panel, as on the project cards. */}
+      <div className="group relative">
+        <h2 className="text-4xl font-medium tracking-tight sm:text-5xl">
+          <a
+            href={flagship.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block after:absolute after:inset-0 focus-visible:outline-none lg:after:-inset-x-24"
           >
-            Read how it works
-            <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
-          <p className="text-sm text-muted-foreground">{flagship.technologies.join(' · ')}</p>
+            {flagship.title}
+          </a>
+        </h2>
+        <div className="mt-5 lg:-mx-24">
+          <ProjectWindow {...flagship} large />
         </div>
       </div>
+
+      <p className="mt-7 max-w-[60ch] text-pretty text-[17px] leading-relaxed sm:text-lg sm:leading-relaxed">
+        {flagship.summary}
+      </p>
+
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+        <a
+          href={flagship.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-11 items-center gap-1.5 rounded-md bg-accent px-5 font-medium text-accent-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+        >
+          Try to break it
+          <ArrowUpRight aria-hidden className="h-4 w-4" />
+        </a>
+        <a href={flagship.github} target="_blank" rel="noopener noreferrer" className="link py-1.5">
+          Code<span className="sr-only"> for {flagship.title}</span>
+        </a>
+        <a href={flagship.walkthrough} target="_blank" rel="noopener noreferrer" className="link py-1.5">
+          How it works
+        </a>
+        <p className="text-sm text-muted-foreground sm:ml-auto">{flagship.technologies.join(' · ')}</p>
+      </div>
+
+      <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 sm:gap-8">
+        {flagship.stats.map(({ value, label }) => (
+          <div key={label} className="flex flex-col-reverse justify-end gap-1">
+            <dt className="text-xs leading-snug text-muted-foreground sm:text-sm">{label}</dt>
+            <dd className="text-lg font-medium tabular-nums tracking-tight sm:text-3xl">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-pretty text-xs text-muted-foreground sm:text-sm">{flagship.statsNote}</p>
     </Reveal>
   )
 }

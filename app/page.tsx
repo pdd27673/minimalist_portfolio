@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { HeroSection } from '@/components/hero-section'
 import { FlagshipSection } from '@/components/flagship-section'
+import { CourtBotSection } from '@/components/court-bot-section'
 import { ExperienceSection } from '@/components/experience-section'
 import { ProjectsSection } from '@/components/projects-section'
 import { WritingsSection } from '@/components/writings-section'
@@ -32,6 +33,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection />
       <FlagshipSection />
+      <CourtBotSection />
       <ExperienceSection />
       <ProjectsSection />
       <WritingsSection />
