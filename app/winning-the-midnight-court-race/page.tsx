@@ -20,15 +20,15 @@ export default function WinningTheMidnightCourtRacePage() {
               Winning the Midnight Court Race
             </h1>
             <time className="text-xs text-muted-foreground block">
-              June 2026
+              June 2026 · Updated December 2026
             </time>
           </header>
 
           <div className="space-y-4">
             <WriteupLede>
-              An autonomous bot that wins London&apos;s midnight tennis-court release race: 16 courts
-              booked hands-free, 11 of them the contested 7&nbsp;PM weekday slot, the fastest secured
-              ~26&nbsp;seconds after midnight. The core insight — trust the Stripe payment intent, not
+              An autonomous bot that wins London&apos;s midnight tennis-court release race: 69 courts
+              booked hands-free, 37 of them the contested 7&nbsp;PM weekday slot, the fastest finished
+              4.6&nbsp;seconds after midnight. The core insight — trust the Stripe payment intent, not
               the UI&apos;s optimistic cart.
             </WriteupLede>
             <p className="text-[15px] leading-relaxed text-muted-foreground">
@@ -83,7 +83,7 @@ export default function WinningTheMidnightCourtRacePage() {
 
             <h2 className="text-lg font-medium mt-6 mb-3">Stack &amp; shape</h2>
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              TypeScript on Node, <code>got</code> for the fast HTTP path with a Playwright fallback for the ambiguous one, SQLite for crash-recoverable state, node-cron for the schedule, and a Telegram bot for the whole interface. Around 226 tests cover the failure branches, since those are the parts that only ever run once a night under conditions you can't reproduce on demand. It started out on Fly and now runs on my home server, and it pairs with Time for Tennis: that service watches and notifies, this one acts.
+              TypeScript on Node, <code>got</code> for the fast HTTP path with a Playwright fallback for the ambiguous one, SQLite for crash-recoverable state, node-cron for the schedule, and a Telegram bot for the whole interface. Its 616 automated tests cover the failure branches, since those are the parts that only ever run once a night under conditions you can't reproduce on demand. It started out on Fly and now runs on my home server, and it pairs with Time for Tennis: that service watches and notifies, this one acts.
             </p>
 
             <h2 className="text-lg font-medium mt-6 mb-3">A note on the code</h2>
@@ -93,13 +93,13 @@ export default function WinningTheMidnightCourtRacePage() {
 
             <h2 className="text-lg font-medium mt-6 mb-3">By the numbers</h2>
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              These figures cover mid-May to early July 2026, when it ran nightly on Fly against real money and real contention. They come from that deployment's own logs and booking history:
+              These figures cover 6&nbsp;May to 13&nbsp;December 2026 and come from the bot's own booking history. It began on Fly and now runs on a home server:
             </p>
             <ul className="text-[15px] leading-relaxed text-muted-foreground space-y-2 list-disc list-inside">
-              <li><strong className="text-foreground">16 courts booked fully autonomously</strong> — <strong className="text-foreground">11 of them the contested 7&nbsp;PM weekday slot</strong> that's gone within seconds of release.</li>
-              <li><strong className="text-foreground">Fastest court secured ~26&nbsp;seconds after midnight</strong>, ~60&nbsp;seconds on average — pushing through page loads that balloon to 13–23&nbsp;seconds each under release-time load.</li>
-              <li>Ran unattended on a <strong className="text-foreground">single 1&nbsp;GB Fly machine</strong>, one race a night, no babysitting.</li>
-              <li>It doesn't win every night, and that's the point: when the slot is genuinely gone, the cascade falls back or the run fails cleanly — it never reports a booking it didn't make. The early misses were integration bugs shaken out during bring-up; the rest are slots that were simply already taken.</li>
+              <li><strong className="text-foreground">69 courts booked at midnight</strong>, one per night, across 4 venues — <strong className="text-foreground">37 of them the contested 7&nbsp;PM weekday slot</strong> that's gone within seconds of release.</li>
+              <li><strong className="text-foreground">Fastest booking finished 4.6&nbsp;seconds after midnight</strong>. In the first two months, page loads were measured at 13–23&nbsp;seconds each under release-time load.</li>
+              <li><strong className="text-foreground">It got faster</strong>: the median booking took about 55&nbsp;seconds before July, and has taken about 36&nbsp;seconds since.</li>
+              <li>It doesn't win every night, and that's the point: it booked a court on <strong className="text-foreground">69 of the 99 nights it raced</strong> (70%), and when it can't, the run fails cleanly — it never reports a booking it didn't make. The early misses were integration bugs shaken out during bring-up; of the rest, some nights the slot was gone and on others the checkout failed.</li>
             </ul>
 
             <h2 className="text-lg font-medium mt-6 mb-3">What I'd take from it</h2>
