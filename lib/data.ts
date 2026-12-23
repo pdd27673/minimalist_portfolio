@@ -23,7 +23,7 @@ export const portfolioData = {
     stats: [
       { value: "69", label: "courts booked at midnight" },
       { value: "37", label: "of them the contested 7 PM weekday slot" },
-      { value: "70%", label: "of the 99 nights it raced" },
+      { value: "4.6s", label: "fastest booking after midnight" },
     ],
     statsPeriod: "6 May to 13 December 2026. The bot has 616 automated tests.",
     technologies: ["TypeScript", "Node.js", "Playwright", "SQLite", "Stripe", "Telegram"],
