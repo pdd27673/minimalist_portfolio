@@ -1,5 +1,22 @@
 export const siteUrl = 'https://pauldoho.com'
 
+/** A homepage project card. To add one, add an entry and a 4:3 screenshot. */
+export interface Project {
+  title: string
+  /** Shown beside the title when the project is not the owner's own. */
+  note?: string
+  description: string
+  technologies: readonly string[]
+  url: string
+  /** Code, or the owner's pull requests when `note` is set. Leave out if private. */
+  github?: string
+  /** 4:3 screenshot in public/, see scripts/capture-projects.mjs. */
+  image: string
+  imageAlt: string
+  /** Flat panel colour, a muted tint of the app's own palette. */
+  tint: string
+}
+
 export const portfolioData = {
   personal: {
     name: "Paul Doho",
@@ -71,25 +88,47 @@ export const portfolioData = {
   projects: [
     {
       title: "Time for Tennis",
-      description: "Watches London court availability every 10 minutes and alerts people by Telegram or email when a slot they want opens up. Live, with a dashboard and per-venue watches.",
+      description: "Watches London court availability every 10 minutes and alerts people by Telegram or email when a slot they want opens up.",
       technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
       url: "https://timefor10s.com",
       github: "https://github.com/pdd27673/10s-site",
-      cover: "time-for-tennis",
+      image: "/projects/time-for-tennis.webp",
+      imageAlt: "Court availability by hour for London parks, with free slots in green and booked ones in red",
+      tint: "#a9c7b2",
+    },
+    {
+      title: "WikiRoute",
+      description: "A Wikipedia race: get from one article to another using only links, alone or with friends, then see the shortest route found.",
+      technologies: ["React", "TypeScript", "Node.js", "SQLite"],
+      url: "https://wikiroute-production.up.railway.app/",
+      image: "/projects/wikiroute.webp",
+      imageAlt: "New game screen with Coffee as the starting article and Mars as the destination",
+      tint: "#a8bcc6",
     },
     {
       title: "systemap",
       note: "Open-source contributor",
-      description: "A tool where a coding agent maps a codebase and a checker keeps the map honest. My three merged pull requests added TypeScript support, tested on seven repos including zod, hono and nest, fixed import resolution, and made drift ordering respect the chosen AI provider.",
+      description: "A tool where a coding agent maps a codebase and a checker keeps the map honest; my three merged pull requests added TypeScript support, fixed import resolution and made drift ordering respect the chosen AI provider.",
       technologies: ["Python", "TypeScript", "tree-sitter"],
       url: "https://0xfauzi.github.io/systemap/map/",
       github: "https://github.com/0xfauzi/systemap/pulls?q=is%3Apr+author%3Apdd27673+is%3Amerged",
-      cover: "systemap",
+      image: "/projects/systemap.webp",
+      imageAlt: "Map of systemap's own components, with the flows into its command line lit in red",
+      tint: "#d3bcb4",
     },
-  ],
+    {
+      title: "Wada Palette Archive",
+      description: "All 348 palettes from Sanzo Wada's Dictionary of Color Combinations.",
+      technologies: ["JavaScript", "HTML", "CSS"],
+      url: "https://adocc.pages.dev/",
+      github: "https://github.com/pdd27673/misc-projects/tree/wada-palette-archive",
+      image: "/projects/wada-palette-archive.webp",
+      imageAlt: "Grid of numbered two-colour palettes with their colour names, under a search box and filters",
+      tint: "#cdb99b",
+    },
+  ] as readonly Project[],
   moreProjects: [
     { title: "Tennis Booker", description: "Go REST API with JWT auth, a React dashboard and a Python scraper", url: "https://github.com/pdd27673/tennis-booker" },
-    { title: "Wada Palette Archive", description: "all 348 palettes from Sanzo Wada's Dictionary of Color Combinations", url: "https://adocc.pages.dev/" },
     { title: "Terra", description: "French and English property marketplace for Côte d'Ivoire, in progress", url: null },
     { title: "Xgridz", description: "disability assessment app for special education", url: "https://github.com/pdd27673/Xgridz" },
   ],

@@ -1,41 +1,90 @@
+import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
-import { ProjectCover } from '@/components/project-cover'
 import { Reveal } from '@/components/reveal'
-import { portfolioData } from '@/lib/data'
+import { portfolioData, type Project } from '@/lib/data'
+
+/** The app in a browser window, set in from the top left and cropped by the panel. */
+function ProjectWindow({ url, image, imageAlt, tint }: Project) {
+  return (
+    <div
+      className="relative aspect-[4/3] overflow-hidden rounded-3xl outline-offset-4 outline-accent group-has-[h3_a:focus-visible]:outline-2"
+      style={{ backgroundColor: tint }}
+    >
+      <div className="absolute left-[11%] top-[12%] w-[128%] overflow-hidden rounded-tl-xl bg-card shadow-xl shadow-black/25 ring-1 ring-black/10 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-has-[h3_a:focus-visible]:-translate-y-1.5 motion-reduce:transition-none">
+        <div aria-hidden className="flex h-7 items-center gap-1.5 border-b border-border px-3">
+          <span className="size-2 rounded-full bg-[#ff5f57]" />
+          <span className="size-2 rounded-full bg-[#febc2e]" />
+          <span className="size-2 rounded-full bg-[#28c840]" />
+          <span className="ml-2 rounded bg-secondary px-2 py-0.5 text-[10px] leading-3.5 text-muted-foreground">
+            {url.replace(/^https:\/\/|\/$/g, '')}
+          </span>
+        </div>
+        <div className="relative aspect-[4/3]">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(min-width: 768px) 446px, (min-width: 640px) 60vw, 122vw"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const { title, note, description, technologies, url, github } = project
+  return (
+    <article>
+      {/* The title link stretches over the panel, so the card has one main link. */}
+      <div className="group relative">
+        <ProjectWindow {...project} />
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-medium leading-snug">
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block after:absolute after:inset-0 focus-visible:outline-none"
+              >
+                {title}
+              </a>
+            </h3>
+            <p className="text-[15px] text-muted-foreground">{technologies.join(' · ')}</p>
+          </div>
+          <ArrowUpRight
+            aria-hidden
+            strokeWidth={1.5}
+            className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+          />
+        </div>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+      {(note || github) && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-3 text-sm">
+          {note && <span>{note}</span>}
+          {github && (
+            <a href={github} target="_blank" rel="noopener noreferrer" className="link py-1">
+              {note ? 'My pull requests' : 'Code'}
+              <span className="sr-only"> for {title}</span>
+            </a>
+          )}
+        </p>
+      )}
+    </article>
+  )
+}
 
 export function ProjectsSection() {
   const { projects, moreProjects } = portfolioData
   return (
     <Reveal as="section" id="projects" className="scroll-mt-8 space-y-6 py-8">
       <SectionHeading title="Selected work" />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
         {projects.map((project) => (
-          <article key={project.title} className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-            <div aria-hidden>
-              <ProjectCover cover={project.cover} className="h-28 border-b border-border" />
-            </div>
-            <div className="flex flex-1 flex-col gap-3 p-5">
-              <h3 className="text-base font-medium">
-                {project.title}
-                {'note' in project && (
-                  <span className="block text-sm font-normal text-muted-foreground">{project.note}</span>
-                )}
-              </h3>
-              <p className="text-[15px] leading-relaxed text-muted-foreground">{project.description}</p>
-              <div className="mt-auto space-y-2 pt-2">
-                <p className="text-sm text-muted-foreground">{project.technologies.join(' · ')}</p>
-                <div className="flex gap-5 text-[15px]">
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" className="link py-1">
-                    Visit<span className="sr-only"> {project.title}</span>
-                  </a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="link py-1">
-                    {'note' in project ? 'My pull requests' : 'Code'}
-                    <span className="sr-only"> for {project.title}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
       <ul className="divide-y divide-border border-y border-border">
