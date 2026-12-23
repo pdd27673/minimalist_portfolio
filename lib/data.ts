@@ -1,43 +1,44 @@
+export const siteUrl = 'https://pauldoho.com'
+
 export const portfolioData = {
   personal: {
     name: "Paul Doho",
-    title: "Fullstack/AI Engineer",
+    role: "Software Engineer at Goldman Sachs",
     location: "London, UK",
-    status: "Currently building Terra and teaching a bot to win London's tennis-court rush",
+    headline: "I build backend services in Go and the platforms that put AI tools in engineers' hands.",
+    intro: "I'm on Goldman's AI Enablement team, working on Go services and Kubernetes. Before that I rebuilt a failing notification system and helped run the firm's developer portal. Outside work I build software I use every week, including a bot that wins London's midnight tennis-court race.",
     email: "pauldoho@outlook.com",
     linkedin: "https://www.linkedin.com/in/paul-doho-702b82200/",
     github: "https://github.com/pdd27673",
     resume: "https://raw.githubusercontent.com/pdd27673/pdd27673/main/2026_PDD_Resume.pdf",
-    bio: [
-      "I'm a **full-stack software engineer** with experience in building scalable applications, cloud infrastructure (AWS), CI/CD pipelines, and AI/ML systems.",
-      "Currently at [Goldman Sachs](https://www.goldmansachs.com/), I focus on internal tooling and infrastructure projects. I contributed to building a documentation portal that transformed how engineering teams share and discover information across the organization. I am currently working on an internal full stack mobile app to help serve senior members of the firm.",
-      "From March 2025 to August 2026, I was also a freelance AI/ML consultant at [Excetra Lab](https://excetra.ai/), helping businesses build production-ready ML systems and AI solutions.",
-      "I'm passionate about creating technology solutions that solve real-world problems, particularly in underserved markets."
-    ]
+  },
+  proof: [
+    { value: "15% → <0.5%", label: "notification failures under heavy load, after I moved delivery to a queue" },
+    { value: "16k+", label: "monthly users on the developer portal I help build" },
+    { value: "64%", label: "faster delivery through GitLab CI/CD" },
+  ],
+  flagship: {
+    title: "The midnight court race",
+    summary: "London's best tennis courts are released at midnight and gone within seconds. I built a bot that books them while I sleep. The hard part is knowing whether you really hold a court when the booking site is failing under load.",
+    stats: [
+      { value: "16", label: "courts booked with nobody watching" },
+      { value: "11", label: "of them the contested 7 PM weekday slot" },
+      { value: "~226", label: "tests, mostly on the failure paths" },
+    ],
+    technologies: ["TypeScript", "Node.js", "Playwright", "SQLite", "Stripe", "Telegram"],
+    href: "/winning-the-midnight-court-race",
   },
   experience: [
-    {
-      company: "Excetra Lab",
-      role: "AI/ML Engineer",
-      location: "London, UK",
-      dateRange: "Mar 2025 – Aug 2026",
-      achievements: [
-        "Helped launch an AI consulting firm focused on building production-ready ML systems and AI solutions for enterprise-level clients",
-        "Architected and deployed RAG-based document intelligence systems using Python, vector databases, and LLM APIs",
-        "Developed asynchronous backend services with FastAPI to support real-time inference and high-speed data processing"
-      ]
-    },
     {
       company: "Goldman Sachs",
       role: "Software Engineer II (Associate)",
       location: "London, UK",
       dateRange: "Jan 2025 – Present",
       achievements: [
-        "Develop enterprise solutions including Microsoft Teams and global notification systems using Graph API and SharePoint",
-        "Architect NLP-powered documentation system using RAG patterns, vector embeddings, and GPT APIs to automate quality audits",
-        "Engineer scalable backend services in Python, Go, and Java using AWS ECS, Lambda, and DynamoDB serverless architecture",
-        "Optimized delivery lifecycles by 64% via GitLab CI/CD, saving engineering teams 4 hours of manual effort weekly",
-        "Built high-traffic full-stack apps with React and Next.js, maintaining a platform serving 16k+ users and 1M+ monthly views"
+        "On the AI Enablement team, work on the Go services behind the firm's internal AI developer platform, and deploy and run it on Kubernetes (AWS EKS)",
+        "Owned the first rollout of a coding agent inside a regulated network: approved models, managed settings, integrations and security restrictions",
+        "Redesigned a Teams notification system around Amazon SQS, with retries, dead-letter queues and delivery monitoring; failures under heavy load fell from about 15% to under 0.5%",
+        "Built a retrieval-based (RAG) system that audits the quality of internal technical documents",
       ]
     },
     {
@@ -46,130 +47,62 @@ export const portfolioData = {
       location: "Salt Lake City, UT, USA",
       dateRange: "Jan 2022 – Dec 2024",
       achievements: [
-        "Engineered scalable UIs and front-facing components using React, TypeScript, and Gatsby to enhance internal client experiences",
-        "Designed RESTful APIs in Java with MongoDB, improving data efficiency, reducing latency, and ensuring high reliability",
-        "Architected cloud-native backend services leveraging AWS EC2, S3, and Lambda to deliver secure and scalable infrastructure",
-        "Automated software delivery via CI/CD pipelines in Git environments, incorporating automated testing and containerization",
-        "Collaborated with global teams to troubleshoot technical issues and refine data validation, minimizing system downtime"
+        "Helped rebuild the internal developer portal: 4,500+ pages, 16,000+ monthly users and 1M+ monthly page views",
+        "Cut delivery time by 64% with GitLab CI/CD, saving teams about 4 hours of manual work a week",
+        "Built REST APIs and AWS services behind React and TypeScript front ends",
       ]
-    }
-  ],
-  education: [
+    },
     {
-      institution: "California State University",
-      degree: "Bachelor of Science",
-      field: "Computer Science",
-      location: "Northridge, CA, USA",
-      dateRange: "2018 – 2021",
+      company: "Excetra Lab",
+      role: "AI/ML Engineer (freelance)",
+      location: "London, UK",
+      dateRange: "Mar 2025 – Aug 2026",
       achievements: [
-        "Focused on software engineering, algorithms, and data structures",
-        "Completed coursework in distributed systems, database design, AI models,and web development"
+        "Helped launch a small AI consultancy; built document-search (RAG) systems and FastAPI services in Python",
       ]
     }
   ],
+  education: {
+    institution: "California State University, Northridge",
+    degree: "BSc Computer Science",
+    dateRange: "2018 – 2021",
+  },
   projects: [
     {
-      title: "Time for Tennis (10s)",
-      description: "Monitoring service automating court tracking across ClubSpark and Courtside. Features intelligent 10-minute scraping, granular venue watches, and real-time Telegram and email alerts.",
-      technologies: ["Next.js 15", "TypeScript", "SQLite", "Drizzle ORM", "NextAuth.js", "Cheerio", "Telegram API", "Resend", "Tailwind CSS 4.0", "Railway"],
+      title: "Time for Tennis",
+      description: "Watches London court availability every 10 minutes and alerts people by Telegram or email when a slot they want opens up. Live, with a dashboard and per-venue watches.",
+      technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
       url: "https://timefor10s.com",
-      github: "https://github.com/pdd27673/10s-court-monitor",
-      caseStudy: null,
+      github: "https://github.com/pdd27673/10s-site",
       cover: "time-for-tennis",
-      featured: true
     },
     {
-      title: "Time for Tennis (10s) Booker",
-      description: "The autonomous other half of Time for Tennis: a Playwright-backed bot that wins London's midnight court-release race. Driven from a Telegram approval card, with court → time → venue fallback cascades and crash-recoverable SQLite state.",
-      technologies: ["TypeScript", "Node.js", "Playwright", "got", "SQLite", "node-cron", "Telegram API", "Fly.io"],
-      url: null,
-      github: null,
-      caseStudy: "/winning-the-midnight-court-race",
-      cover: "midnight-booker",
-      featured: false
-    },
-    {
-      title: "systemap (Open-Source Contributor)",
-      description: "An open-source tool where a coding agent maps a system from its code and a checker keeps the map honest. My merged PRs added TypeScript extraction, change, and history support (validated on seven repos, including zod, hono, and nest), fixed declaration-import resolution, and made drift ordering respect the selected AI provider.",
-      technologies: ["Python", "TypeScript", "tree-sitter", "pytest", "mypy"],
+      title: "systemap",
+      note: "Open-source contributor",
+      description: "A tool where a coding agent maps a codebase and a checker keeps the map honest. My three merged pull requests added TypeScript support, tested on seven repos including zod, hono and nest.",
+      technologies: ["Python", "TypeScript", "tree-sitter"],
       url: "https://0xfauzi.github.io/systemap/map/",
       github: "https://github.com/0xfauzi/systemap/pulls?q=is%3Apr+author%3Apdd27673+is%3Amerged",
-      caseStudy: null,
       cover: "systemap",
-      featured: false
     },
-    {
-      title: "Terra",
-      description: "A bilingual property marketplace for Côte d'Ivoire — Expo mobile app, Next.js web, and Supabase backend in a pnpm monorepo. OTP auth, live listings, real-time messaging, and profiles.",
-      technologies: ["React Native", "Expo", "Next.js 15", "TypeScript", "Supabase", "PostgreSQL", "pnpm Monorepo", "Tailwind CSS"],
-      url: null,
-      github: null,
-      caseStudy: null,
-      cover: "terra",
-      featured: false
-    },
-    {
-      title: "Wada Palette Archive",
-      description: "A digital companion to Sanzo Wada's Dictionary of Color Combinations — all 348 palettes from the 1930s Japanese reference work, browsable and searchable in a clean single-page archive.",
-      technologies: ["JavaScript", "HTML", "CSS", "Cloudflare Pages"],
-      url: "https://adocc.pages.dev/",
-      github: "https://github.com/pdd27673/misc-projects/tree/wada-palette-archive",
-      caseStudy: null,
-      cover: "wada",
-      featured: false
-    },
-    {
-      title: "Xgridz - Disability Assessment App",
-      description: "Built an application for disability assessments, improving accessibility for special education kids and streamlining the evaluation process.",
-      technologies: ["React", "TypeScript", "Firebase"],
-      url: null,
-      github: "https://github.com/pdd27673/Xgridz",
-      caseStudy: null,
-      cover: "xgridz",
-      featured: false
-    }
+  ],
+  moreProjects: [
+    { title: "Tennis Booker", description: "Go REST API with JWT auth, a React dashboard and a Python scraper", url: "https://github.com/pdd27673/tennis-booker" },
+    { title: "Wada Palette Archive", description: "all 348 palettes from Sanzo Wada's Dictionary of Color Combinations", url: "https://adocc.pages.dev/" },
+    { title: "Terra", description: "French and English property marketplace for Côte d'Ivoire, in progress", url: null },
+    { title: "Xgridz", description: "disability assessment app for special education", url: "https://github.com/pdd27673/Xgridz" },
   ],
   skills: [
-    "Python",
-    "TypeScript",
-    "Go",
-    "Java",
-    "React",
-    "Next.js",
-    "Node.js",
-    "FastAPI",
-    "AWS",
-    "Docker",
-    "PostgreSQL",
-    "MongoDB",
-    "Redis",
-    "GitLab CI/CD",
-    "Terraform",
-    "TensorFlow",
-    "OpenAI",
-    "GraphQL",
-    "REST APIs",
-    "Microservices"
+    { group: "Languages", items: ["TypeScript", "Go", "Python", "SQL", "Java"] },
+    { group: "Platform", items: ["AWS (EKS, ECS, Lambda, SQS, DynamoDB)", "Kubernetes", "Docker", "Terraform", "GitLab CI/CD"] },
+    { group: "Data and AI", items: ["PostgreSQL", "MongoDB", "Redis", "SQLite", "RAG", "Agent tooling", "MCP"] },
+    { group: "Web and APIs", items: ["React", "Next.js", "Node.js", "FastAPI"] },
+    { group: "Running it", items: ["Prometheus", "Grafana", "Datadog", "Playwright"] },
   ],
   writings: [
-    {
-      title: "Winning the Midnight Court Race",
-      date: "2026-06",
-      url: "/winning-the-midnight-court-race",
-      isLatest: true
-    },
-    {
-      title: "Building a React Microsoft Teams App: What We Learned",
-      date: "2026-01",
-      url: "/building-react-teams-app",
-      isLatest: false
-    },
-    {
-      title: "On Starting Out, Learning the Flow",
-      date: "2024-12",
-      url: "/on-starting-out",
-      isLatest: false
-    }
+    { title: "Winning the Midnight Court Race", date: "June 2026", url: "/winning-the-midnight-court-race" },
+    { title: "Building a React Microsoft Teams App: What We Learned", date: "January 2026", url: "/building-react-teams-app" },
+    { title: "On Starting Out, Learning the Flow", date: "December 2024", url: "/on-starting-out" },
   ],
   interests: [
     {
@@ -197,17 +130,5 @@ export const portfolioData = {
       icon: "Shirt",
       description: "I enjoy fashion as a form of self-expression—the way an outfit can shift how you carry yourself and how the right pieces come together. I like paying attention to fit, fabric, and silhouette, and building a wardrobe that feels considered rather than trend-chasing."
     },
-  ],
-  activities: {
-    leetcode: [
-      // {
-      //   id: "239",
-      //   title: "Sliding Window Maximum",
-      //   number: "#239",
-      //   tags: ["Array", "Queue"],
-      //   date: "2026-01-31"
-      // }
-    ],
-    github: []
-  }
+  ]
 } as const

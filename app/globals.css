@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -15,28 +14,15 @@
   --secondary: oklch(0.95 0 0);
   --secondary-foreground: oklch(0.20 0 0);
   --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.50 0 0);
-  --accent: oklch(0.553 0.298 17.4);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.52 0.21 17.4);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.90 0 0);
   --input: oklch(0.90 0 0);
-  --ring: oklch(0.553 0.298 17.4);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --ring: oklch(0.52 0.21 17.4);
   --radius: 0.5rem;
-  --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: oklch(0.20 0 0);
-  --sidebar-primary: oklch(0.20 0 0);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0 0);
-  --sidebar-accent-foreground: oklch(0.20 0 0);
-  --sidebar-border: oklch(0.90 0 0);
-  --sidebar-ring: oklch(0.70 0 0);
 }
 
 .dark {
@@ -51,32 +37,19 @@
   --secondary: oklch(0.18 0 0);
   --secondary-foreground: oklch(0.95 0 0);
   --muted: oklch(0.20 0 0);
-  --muted-foreground: oklch(0.65 0 0);
-  --accent: oklch(0.60 0.298 17.4);
+  --muted-foreground: oklch(0.70 0 0);
+  --accent: oklch(0.65 0.23 17.4);
   --accent-foreground: oklch(0.11 0 0);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.95 0 0);
   --border: oklch(0.20 0 0);
   --input: oklch(0.20 0 0);
-  --ring: oklch(0.60 0.298 17.4);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.14 0 0);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.45 0.12 145);
-  --sidebar-primary-foreground: oklch(0.11 0 0);
-  --sidebar-accent: oklch(0.18 0 0);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
-  --sidebar-border: oklch(0.20 0 0);
-  --sidebar-ring: oklch(0.50 0.12 145);
+  --ring: oklch(0.65 0.23 17.4);
 }
 
 @theme inline {
   --font-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -96,23 +69,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
@@ -130,156 +90,69 @@
   navigation: auto;
 }
 
+@layer components {
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+    text-underline-offset: 4px;
+    transition: color 0.15s ease;
+  }
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
 @layer utilities {
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Scroll-reveal: hidden until the Reveal component marks it shown. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(0.75rem);
-    transition:
-      opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-      transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .reveal-shown {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Per-route enter transition (app/template.tsx). */
-  .page-enter {
-    animation: page-enter 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+  /* Scroll reveal: only hide content when a script can show it again. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(0.75rem);
+      transition:
+        opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal[data-shown] {
+      opacity: 1;
+      transform: none;
+    }
+    /* Per-route enter transition (app/template.tsx). */
+    .page-enter {
+      animation: page-enter 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
   }
   @keyframes page-enter {
     from {
       opacity: 0;
-      transform: translateY(0.375rem);
     }
     to {
       opacity: 1;
-      transform: none;
     }
   }
 
-  /* Cursor-tracking spotlight behind the whole page. */
+  /* Cursor-tracking glow behind the whole page. */
   .spotlight {
     opacity: 0;
     transition: opacity 0.3s ease;
     background: radial-gradient(
       220px circle at var(--x, 50%) var(--y, 0%),
-      color-mix(in oklch, var(--accent) 14%, transparent),
+      color-mix(in oklch, var(--accent) 12%, transparent),
       transparent 70%
     );
   }
 
-  /* Respect users who ask for less motion. */
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-    .page-enter {
-      animation: none;
-    }
     .spotlight {
       display: none;
     }
     .animate-ping {
       animation: none;
-    }
-  }
-  
-  .animate-in {
-    animation-fill-mode: both;
-  }
-  
-  .fade-in {
-    animation-name: fade-in;
-    animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .slide-in-from-bottom-2 {
-    animation-name: slide-in-from-bottom-2;
-    animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .slide-in-from-bottom-3 {
-    animation-name: slide-in-from-bottom-3;
-    animation-duration: 0.7s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .slide-in-from-bottom-4 {
-    animation-name: slide-in-from-bottom-4;
-    animation-duration: 0.8s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .slide-in-from-left {
-    animation-name: slide-in-from-left;
-    animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  
-  @keyframes slide-in-from-bottom-2 {
-    from {
-      opacity: 0;
-      transform: translateY(0.75rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes slide-in-from-bottom-3 {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes slide-in-from-bottom-4 {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes slide-in-from-left {
-    from {
-      opacity: 0;
-      transform: translateX(-1.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
     }
   }
 }
