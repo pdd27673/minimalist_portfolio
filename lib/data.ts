@@ -25,7 +25,7 @@ export const portfolioData = {
       { value: "11", label: "of them the contested 7 PM weekday slot" },
       { value: "~226", label: "tests, mostly on the failure paths" },
     ],
-    statsPeriod: "These figures cover mid-May to early July 2026.",
+    statsPeriod: "Booking figures cover mid-May to early July 2026.",
     technologies: ["TypeScript", "Node.js", "Playwright", "SQLite", "Stripe", "Telegram"],
     href: "/winning-the-midnight-court-race",
   },
