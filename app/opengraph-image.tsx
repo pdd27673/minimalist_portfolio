@@ -22,7 +22,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 34 }}>{personal.name}</div>
-        <div style={{ display: 'flex', fontSize: 66, lineHeight: 1.15, letterSpacing: -2 }}>{personal.headline}</div>
+        <div style={{ display: 'flex', fontSize: 66, lineHeight: 1.15 }}>{personal.headline}</div>
         <div style={{ display: 'flex', alignItems: 'center', fontSize: 28, color: '#a3a3a3' }}>
           <div style={{ width: 14, height: 14, borderRadius: 7, background: '#f5324f', marginRight: 18 }} />
           Go · TypeScript · Kubernetes · AWS

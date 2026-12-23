@@ -5,7 +5,7 @@ export const portfolioData = {
     name: "Paul Doho",
     role: "Software Engineer at Goldman Sachs",
     location: "London, UK",
-    headline: "I build backend services in Go and the platforms that put AI tools in engineers' hands.",
+    headline: "I build backend services in Go and the platforms that put AI tools in engineers’ hands.",
     intro: "I'm on Goldman's AI Enablement team, working on Go services and Kubernetes. Before that I rebuilt a failing notification system and helped run the firm's developer portal. Outside work I build software I use every week, including a bot that wins London's midnight tennis-court race.",
     email: "pauldoho@outlook.com",
     linkedin: "https://www.linkedin.com/in/paul-doho-702b82200/",
@@ -15,7 +15,7 @@ export const portfolioData = {
   proof: [
     { value: "15% → <0.5%", label: "notification failures under heavy load, after I moved delivery to a queue" },
     { value: "16k+", label: "monthly users on the developer portal I help build" },
-    { value: "64%", label: "faster delivery through GitLab CI/CD" },
+    { value: "64%", label: "cut in delivery time through GitLab CI/CD" },
   ],
   flagship: {
     title: "The midnight court race",
@@ -25,6 +25,7 @@ export const portfolioData = {
       { value: "11", label: "of them the contested 7 PM weekday slot" },
       { value: "~226", label: "tests, mostly on the failure paths" },
     ],
+    statsPeriod: "These figures cover mid-May to early July 2026.",
     technologies: ["TypeScript", "Node.js", "Playwright", "SQLite", "Stripe", "Telegram"],
     href: "/winning-the-midnight-court-race",
   },
@@ -79,7 +80,7 @@ export const portfolioData = {
     {
       title: "systemap",
       note: "Open-source contributor",
-      description: "A tool where a coding agent maps a codebase and a checker keeps the map honest. My three merged pull requests added TypeScript support, tested on seven repos including zod, hono and nest.",
+      description: "A tool where a coding agent maps a codebase and a checker keeps the map honest. My three merged pull requests added TypeScript support, tested on seven repos including zod, hono and nest, fixed import resolution, and made drift ordering respect the chosen AI provider.",
       technologies: ["Python", "TypeScript", "tree-sitter"],
       url: "https://0xfauzi.github.io/systemap/map/",
       github: "https://github.com/0xfauzi/systemap/pulls?q=is%3Apr+author%3Apdd27673+is%3Amerged",

@@ -16,14 +16,17 @@ export function FlagshipSection() {
 
         <RaceDecision />
 
-        <dl className="grid grid-cols-3 gap-4">
-          {flagship.stats.map(({ value, label }) => (
-            <div key={label} className="flex flex-col-reverse justify-end gap-1">
-              <dt className="text-xs leading-snug text-muted-foreground sm:text-sm">{label}</dt>
-              <dd className="text-xl font-medium tabular-nums sm:text-2xl">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="space-y-3">
+          <dl className="grid grid-cols-3 gap-4">
+            {flagship.stats.map(({ value, label }) => (
+              <div key={label} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-xs leading-snug text-muted-foreground sm:text-sm">{label}</dt>
+                <dd className="text-xl font-medium tabular-nums sm:text-2xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs text-muted-foreground">{flagship.statsPeriod}</p>
+        </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-5">
           <Link

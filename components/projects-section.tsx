@@ -42,7 +42,7 @@ export function ProjectsSection() {
         {moreProjects.map(({ title, description, url }) => (
           <li key={title} className="grid gap-x-8 py-3 text-[15px] sm:grid-cols-[11rem_1fr]">
             {url ? (
-              <a href={url} target="_blank" rel="noopener noreferrer" className="link w-fit">{title}</a>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="link -my-0.5 w-fit py-0.5">{title}</a>
             ) : (
               <span>{title}</span>
             )}

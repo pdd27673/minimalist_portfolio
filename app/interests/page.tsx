@@ -50,7 +50,7 @@ export default function InterestsPage() {
           </div>
 
           <nav className="pt-8 border-t border-border">
-            <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/" className="-my-1 inline-block py-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
               ← Back to home
             </Link>
           </nav>
