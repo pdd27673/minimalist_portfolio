@@ -27,9 +27,25 @@ const RESPONSES = [
   },
 ] as const
 
+function Answer({ response }: { response: (typeof RESPONSES)[number] }) {
+  return (
+    <>
+      <p className={cn('font-medium', response.id === 'unclear' && 'text-accent')}>{response.verdict}</p>
+      <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
+        {response.steps.map((step, i) => (
+          <li key={step} className="flex gap-3">
+            <span aria-hidden className="font-mono text-foreground">{i + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
+    </>
+  )
+}
+
 /** Lets a visitor pick the booking site's reply and see what the bot does next. */
 export function RaceDecision() {
-  const [selected, setSelected] = useState<(typeof RESPONSES)[number]['id']>('unclear')
+  const [selected, setSelected] = useState<(typeof RESPONSES)[number]['id']>('ok')
   const current = RESPONSES.find((r) => r.id === selected) ?? RESPONSES[0]
 
   return (
@@ -47,8 +63,12 @@ export function RaceDecision() {
             className={cn(
               'rounded-md border px-2 py-2.5 text-left transition-colors sm:px-3',
               r.id === selected
-                ? 'border-accent bg-accent/10'
+                ? 'ring-1 ring-inset'
                 : 'border-border hover:border-muted-foreground',
+              r.id === selected &&
+                (r.id === 'unclear'
+                  ? 'border-accent bg-accent/10 ring-accent'
+                  : 'border-foreground bg-foreground/5 ring-foreground'),
             )}
           >
             <span className="block font-mono text-sm font-medium">{r.code}</span>
@@ -56,16 +76,16 @@ export function RaceDecision() {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="mt-5 min-h-[8.5rem] sm:min-h-[7.5rem]">
-        <p className="font-medium text-accent">{current.verdict}</p>
-        <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
-          {current.steps.map((step, i) => (
-            <li key={step} className="flex gap-3">
-              <span aria-hidden className="font-mono text-foreground">{i + 1}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
+      {/* Hidden copies of every answer hold the box at the height of the tallest. */}
+      <div className="mt-5 grid *:col-start-1 *:row-start-1">
+        {RESPONSES.map((r) => (
+          <div key={r.id} aria-hidden className="invisible">
+            <Answer response={r} />
+          </div>
+        ))}
+        <div aria-live="polite">
+          <Answer response={current} />
+        </div>
       </div>
     </div>
   )
