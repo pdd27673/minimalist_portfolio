@@ -36,7 +36,7 @@ export const portfolioData = {
   ],
   flagship: {
     title: "Unkillable",
-    summary: "My tennis bot could crash halfway through paying, so I built an engine that always finishes the job correctly. Five servers share each job. Kill them, cut the network, lose a reply, and try to make them pay twice. The real Go code runs in your browser.",
+    summary: "Five servers share each job. Kill them, cut the network, lose a reply, and try to make them pay twice. Switch off a safeguard and they will, and the page shows you why. The real Go code runs in your browser.",
     // From docs/sweep.json in the unkillable repo.
     stats: [
       { value: "1,000,000", label: "simulated runs" },
@@ -118,7 +118,7 @@ export const portfolioData = {
     },
     {
       title: "WikiRoute Arena",
-      description: "Race AI models across Wikipedia using only links, then see the shortest route you all missed.",
+      description: "Race recorded runs by AI models across Wikipedia using only links, then see how every route compares with the shortest one found.",
       technologies: ["React", "TypeScript", "Node.js", "SQLite"],
       url: "https://wikiroute-production.up.railway.app/?arena",
       image: "/projects/wikiroute-arena.webp",
